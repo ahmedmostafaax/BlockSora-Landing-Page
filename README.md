@@ -1,49 +1,48 @@
-# Blocksora — Next.js version
+# Blocksora — Marketing & Technology Website
 
-The Blocksora marketing site converted from static HTML to a Next.js app (App Router, TypeScript)
-that exports to plain static files, so it can be hosted anywhere.
+Agency site for Blocksora, built with Next.js 15 (App Router) and TypeScript. The hero is a Three.js scene where the cubes scroll-assemble into the Blocksora logo, with a static logo fallback on devices without WebGL.
 
-## Run it
+**Live:** https://blocksora-next.pages.dev
 
+## Pages
+| Route | Description |
+| --- | --- |
+| `/` | Home, with the 3D hero |
+| `/about` | About the team |
+| `/services` | Services |
+| `/contact` | Contact form with client-side validation |
+
+## Stack
+- Next.js 15 (App Router) + TypeScript, static export
+- Three.js for the hero scene
+- Plain CSS (`assets/style.css`, `assets/site3d.css`)
+- Arabic RTL layout
+- Deployed on Cloudflare Pages
+
+## Run locally
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # static export into ./out
+npm run dev
 ```
 
-`next.config.mjs` sets `output: 'export'`, so `npm run build` writes a ready-to-upload `out/` folder
-(no Node server needed).
-
-## Structure
-
-- `app/page.tsx` — home (`/`), the only page that loads `assets/site3d.css` and the 3D scene
-- `app/about/page.tsx`, `app/services/page.tsx`, `app/contact/page.tsx` — `/about`, `/services`, `/contact`
-- `app/layout.tsx` — `<html lang="ar" dir="rtl">`, the icon sprite, header, footer
-- `components/SiteHeader.tsx`, `components/SiteFooter.tsx`, `components/IconSprite.tsx` — shared markup
-- `components/SiteChrome.tsx` — mobile menu, sticky nav, scroll-progress bar (client)
-- `components/PageEffects.tsx` — reveal-on-scroll, hero marquee, art parallax, contact form validation (client)
-- `components/HeroThree.tsx` — mounts the Three.js layer after the page renders (client)
-- `lib/three-scene.js` — the scroll-assembling logo cubes, unchanged apart from `boot()`
-- `lib/three.module.min.js` — the vendored three.js build
-- `public/assets/` — CSS, JS, fonts and logos, at the same paths the static site used
-
-## Deploying
-
-The site is already live at https://blocksora-next.pages.dev (Cloudflare Pages, direct upload of `out/`).
-
-To deploy from this repo:
-
+## Build
 ```bash
 npm run build
+# static site is written to out/
+```
+
+## Deploy
+```bash
 npx wrangler pages deploy out --project-name blocksora-next
 ```
 
-On GitHub: push this folder, then in Cloudflare Pages connect the repo with build command
-`npm run build` and output directory `out`. Any static host (Netlify, Vercel, GitHub Pages) works the
-same way — upload `out/`.
+Or connect the repository in Cloudflare Pages:
+- Build command: `npm run build`
+- Output directory: `out`
 
-## Notes
-
-- The contact form still opens a `mailto:` draft, exactly as the static site did. It needs a real form
-  backend before it can submit on its own.
-- Fonts (Cairo, Poppins) are the local `.ttf` files in `public/assets`, loaded by `assets/style.css`.
+## Structure
+```
+app/                  routes for the four pages
+components/           SiteChrome, PageEffects, HeroThree
+lib/three-scene.js    the 3D scene
+public/assets/        css, fonts, logos, vendor three.js
